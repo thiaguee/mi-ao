@@ -581,3 +581,25 @@ body:has(#scr-game:not(.hidden)) .ob-win { width: 760px; height: 500px; }
 .ay-t td { padding: 4px 6px; border-bottom: 1px solid #2a2016; color: #d9c9a3; vertical-align: top; }
 .ay-c { color: #f3dc9b; font-weight: bold; white-space: nowrap; width: 40%; }
 .ay-gm p { font-size: 12px; color: #ffcf9a; margin: 6px 0; line-height: 1.4; }
+
+/* ---------- Ruleta del casino ---------- */
+#ruleta { position: fixed; inset: 0; z-index: 900; background: #0a0202; display: flex; align-items: center; justify-content: center; }
+#ruleta.hidden { display: none; }
+#ru-cv { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+#ruleta .ru-bot { position: absolute; right: max(18px, calc((100vw - 100vh * 16 / 9) / 2 + 18px)); bottom: max(14px, calc((100vh - 100vw * 9 / 16) / 2 + 14px)); display: flex; gap: 8px; }
+#ruleta .ru-bot button, #ru-tienda button { font: bold 14px Georgia, serif; padding: 9px 16px; border-radius: 6px; cursor: pointer;
+  background: linear-gradient(#5a2a12, #2e1206); color: #f5e3b0; border: 2px solid #b8862a; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#ruleta .ru-bot button:hover, #ru-tienda button:hover { filter: brightness(1.25); }
+#ruleta .ru-bot .ru-oro { background: linear-gradient(#e8c060, #a0721e); color: #2a1404; border-color: #fff0b0; }
+#ru-tienda { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 470px; padding: 16px 20px; border-radius: 10px;
+  background: linear-gradient(#2a0d0d, #140404); border: 3px solid #b8862a; box-shadow: 0 10px 40px #000; color: #f0e2bd; }
+#ru-tienda.hidden { display: none; }
+.ru-t-tit { font: bold 24px Georgia, serif; color: #f5d76e; text-align: center; margin-bottom: 6px; }
+.ru-t-info { text-align: center; margin-bottom: 10px; color: #d9c9a0; }
+.ru-t-fila { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid rgba(184,134,42,.25); }
+.ru-t-fila span:nth-of-type(1) { width: 92px; }
+.ru-t-precio { flex: 1; color: #f5d76e; }
+.ru-t-fila input { width: 64px; padding: 4px; background: #1a0808; color: #fff; border: 1px solid #b8862a; border-radius: 4px; }
+#ru-tienda .ru-t-fila button { padding: 5px 12px; font-size: 13px; }
+.ru-t-sep { margin: 12px 0 4px; font: bold 14px Georgia, serif; color: #f5d76e; }
+.ru-t-pie { text-align: center; margin-top: 12px; }

@@ -91,7 +91,7 @@ const config = loadConfig();
 const data = G.loadAll();
 const world = new World(data, config);
 Object.assign(world, require('./player'), require('./combat'), require('./spells'),
-  require('./interact'), require('./commands'), require('./teleports'), require('./clanes'), require('./misiones'), require('./guerra'), require('./ranking'), require('./faccion'), require('./estructuras'), require('./torneo'), require('./nobleza'), require('./tiendas'), require('./npcsgm'), require('./testeo'), require('./emotes'), require('./ciclo'), require('./mercado'), require('./duelos'), require('./pase'), require('./lideres'), require('./party'), require('./oficios'), require('./eventos'));
+  require('./interact'), require('./commands'), require('./teleports'), require('./clanes'), require('./misiones'), require('./guerra'), require('./ranking'), require('./faccion'), require('./estructuras'), require('./torneo'), require('./nobleza'), require('./tiendas'), require('./npcsgm'), require('./testeo'), require('./emotes'), require('./ciclo'), require('./mercado'), require('./duelos'), require('./pase'), require('./lideres'), require('./party'), require('./oficios'), require('./eventos'), require('./ruleta'));
 world.dataDir = DATA_DIR;
 // Adentro de la aplicación de Windows el servidor es solo para esa PC: ahí los nombres
 // reservados se pueden crear sin contraseña previa.
@@ -211,6 +211,7 @@ function handle(sock, msg) {
     case 'objCrear': return world.crearDesdePanel(p, msg); // panel /OBJETOS de los Admin
     case 'torneo': return world.accionTorneo(p, msg); // tienda de puntos de torneo
     case 'testeoNpc': return world.testeoNpc(p, msg); // panel /TESTEO: invocar NPC
+    case 'ruleta': return world.accionRuleta(p, msg); // casino de Ullathorpe
     case 'faccion': return world.elegirFaccion(p, String(msg.f || ''));
     case 'party': // grupos
       if (msg.a === 'invitar') return world.partyInvitar(p, world.players.get(+msg.id));
@@ -350,6 +351,7 @@ setInterval(() => {
     try { world.playerTick(p, now); } catch (e) { console.error('playerTick', e); }
   }
 }, 1000);
+setInterval(() => { try { world.ruletaTick(Date.now()); } catch (e) { console.error('ruletaTick', e); } }, 250);
 setInterval(() => world.saveAll(), config.guardadoMinutos * 60000);
 // Limpieza de objetos tirados hace más de 15 minutos
 setInterval(() => {

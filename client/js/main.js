@@ -18,6 +18,7 @@ import * as PaseUI from './paseui.js';
 import { preguntar, confirmar } from './dialogo.js';
 import * as Opc from './opcionesui.js';
 import * as PartyUI from './partyui.js';
+import * as RuletaUI from './ruletaui.js';
 
 const $ = (id) => document.getElementById(id);
 const DIR = { ArrowUp: 1, ArrowRight: 2, ArrowDown: 3, ArrowLeft: 4 };
@@ -960,6 +961,8 @@ Opc.init({ openModal, closeModal, E, S, AU: Snd.AU, Snd, setModo, getModo: () =>
 PartyUI.init({ send, S, $, confirmar, log, esc, openModal });
 $('b-grupo').onclick = () => PartyUI.abrir();
 PartyUI.mensajes(on);
+RuletaUI.init({ send, S, $, esc });
+RuletaUI.mensajes(on);
 $('b-keys').onclick = () => {
   setModo(MODO === 'moderno' ? 'clasico' : 'moderno');
   log(MODO === 'moderno'

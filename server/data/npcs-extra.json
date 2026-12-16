@@ -1188,6 +1188,19 @@
         53,
         56
       ]
+    },
+    {
+      "num": 1048,
+      "name": "Ruleta",
+      "desc": "Ruleta del Casino de Ullathorpe. Hacé doble clic para jugar.",
+      "body": 743,
+      "head": 0,
+      "ruleta": true,
+      "spawn": [
+        1,
+        58,
+        49
+      ]
     }
   ]
 }

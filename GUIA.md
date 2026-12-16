@@ -454,3 +454,11 @@ Se entra **caminando** por una boca de cueva con su cartel (se ven en el mapa de
 
 - En cada ciudad (Ullathorpe, Nix, Banderbill, Lindos, Arghal, Nemahuak, Arkhein y Gotland) hay un **Agente de Viajes** que vende pasajes a las otras ciudades a **10.000 de oro**.
 - El pasaje queda en el inventario: **parado al lado de cualquier Agente**, doble clic en el pasaje y viajás (se gasta). Precio y destinos en `server/data/pasajes.json`.
+
+## Ruleta del Casino (Ullathorpe)
+- La mesa está en la plaza de Ullathorpe (1, 58, 49). Doble clic sobre ella abre la ruleta en pantalla completa.
+- Ruleta europea (0 al 36), una sola mesa para todos: 25 segundos para apostar, después la cámara va a la rueda y gira la bola, y al final se pagan los premios.
+- Apuestas: pleno (un número) paga 35 a 1; rojo/negro, par/impar, 1-18/19-36 pagan 1 a 1; docenas y columnas pagan 2 a 1. Con el 0 pierden las apuestas de afuera.
+- Fichas de 1, 5, 25, 50, 100 y 500. Se compran con oro en **Comprar Fichas** (abajo a la derecha, al lado de **Salir**), donde también se cambian fichas por oro.
+- Clic en una ficha de la bandeja para elegirla, clic en el paño para apostar, clic derecho para sacar la apuesta. Si salís mientras se apuesta, se te devuelve lo apostado.
+- Los precios están en `server/data/ruleta.json` (por ahora 100 de oro por unidad: la de 500 cuesta 50.000). El máximo por ronda es 20.000 fichas.

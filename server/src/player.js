@@ -157,6 +157,7 @@ P.playerFromRecord = function (rec) {
   p.nivelesHoras = rec.nivelesHoras || {};
   p.advertencias = rec.advertencias || 0;
   p.cabezaObj = rec.cabezaObj || 0;
+  p.fichas = rec.fichas || 0;
   // facción: los personajes viejos sin facción guardada eligen al entrar (si son nivel 13+)
   p.faccion = ['ciu', 'cri', 'neu'].includes(rec.faccion) ? rec.faccion : '';
   p.crim = p.faccion ? p.faccion === 'cri' : !!rec.crim;
@@ -183,7 +184,7 @@ P.toRecord = function (p) {
     lastLogin: Date.now(), guild: p.guild || '', capaOculta: !!p.capaOculta, mis: p.mis,
     killsGuerra: p.killsGuerra || 0, puntosTorneo: p.puntosTorneo || 0, canjesFaccion: p.canjesFaccion || [], pase: p.pase || null, noble: !!p.noble, tunicaNoble: p.tunicaNoble || 0,
     nivelGm: !!p.nivelGm, yaNoNewbie: !!p.yaNoNewbie,
-    jugado: p.jugado, nivelesHoras: p.nivelesHoras || {}, advertencias: p.advertencias || 0, cabezaObj: p.cabezaObj || 0,
+    jugado: p.jugado, nivelesHoras: p.nivelesHoras || {}, advertencias: p.advertencias || 0, cabezaObj: p.cabezaObj || 0, fichas: p.fichas || 0,
   };
 };
 
@@ -205,6 +206,7 @@ P.logout = function (p) {
   if (p.duelo) { const d = this.duelos[p.duelo.arena]; vuelta = d && d.vuelta[p.id]; this.muerteEnDuelo(p); p.duelo = null; }
   else if (p.map === 318) vuelta = p.vueltaColiseo || [1, 58, 45];
   this.endTrade(p);
+  if (this.salirRuleta) this.salirRuleta(p, false);
   if (p.party && this.partySalir) this.partySalir(p, 'se desconectó');
   this.savePlayer(p);
   this.remove(p);

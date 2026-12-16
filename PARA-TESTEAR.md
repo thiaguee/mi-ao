@@ -177,6 +177,12 @@ Marcá con una X lo que ya probaste. Versión: v1.60.0 o más nueva.
 - [ ] /HECHIZO nombre 53 (Destrucción): sólo lo tiran Dioses y Admins; mata cualquier criatura con una columna de fuego.
 - [ ] /AYUDA abre una ventana con secciones; los GMs ven además la sección GM.
 
+## Ruleta del Casino
+- En Ullathorpe, doble clic en la ruleta de la plaza (abajo del punto de aparición).
+- Comprar Fichas → comprar algunas de cada valor. Apostar a rojo, a un número y a una docena; esperar los 25 s.
+- Ver que la cámara vaya a la rueda, que la bola caiga en el número que sale y que se paguen bien los premios.
+- Probar Salir durante las apuestas (devuelve las fichas) y cambiar fichas por oro.
+
 ## Pendiente (no está hecho)
 - Ajustar los premios del pase.
 - ¿Nombres con la letra pixelada también? ¿Misiones de facción para los neutrales?

@@ -1,0 +1,6 @@
+{
+  "_nota": "Precio en oro de cada ficha (valor de la ficha: oro que cuesta). Cambiar acá cuando se decidan los valores. 'cambioPorUnidad' es el oro que se devuelve por cada unidad de ficha al cambiarlas.",
+  "precios": { "1": 100, "5": 500, "25": 2500, "50": 5000, "100": 10000, "500": 50000 },
+  "cambioPorUnidad": 100,
+  "apuestaMaxRonda": 20000
+}
